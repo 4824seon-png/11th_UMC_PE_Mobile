@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../data/storage/token_storage.dart';
 import '../../view_models/auth_view_model.dart';
 import '../../widgets/movielog_app_bar.dart';
+import '../about/about_screen.dart';
 import 'widgets/stat_item.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -21,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           // kDebugMode는 const → release 빌드에서는 이 버튼이 아예 빠진다.
           if (kDebugMode) _DebugInvalidateTokenButton(),
+          _AboutButton(),
           _LogoutButton(),
         ],
       ),
@@ -41,6 +43,20 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ── ⑨ 앱바 앱 정보(ⓘ) 버튼: 로그아웃 왼쪽 ──
+class _AboutButton extends StatelessWidget {
+  const _AboutButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: '앱 정보',
+      icon: const Icon(Icons.info_outline, size: 22, color: AppColors.primary),
+      onPressed: () => context.push(AboutScreen.routePath),
     );
   }
 }

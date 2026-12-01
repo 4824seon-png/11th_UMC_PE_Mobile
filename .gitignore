@@ -53,8 +53,7 @@ app.*.map.json
 # VS Code 개인 설정 (에디터·확장 프로그램별 설정이라 공유하지 않는다)
 .vscode/
 
-flutter:
-  assets:
-    - .envflutter:
-  assets:
-    - .env
+# Android 릴리스 서명 (10주차). keystore와 비밀번호 파일은 절대 커밋하지 않는다
+android/key.properties
+*.jks
+*.keystore

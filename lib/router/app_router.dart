@@ -34,6 +34,9 @@ import '../screens/favorites/favorites_screen.dart';
 import '../view_models/favorites_view_model.dart';
 import '../view_models/paged_movies_view_model.dart';
 import '../screens/movie_search/movie_search_screen.dart';
+import '../data/services/app_info_service.dart';
+import '../screens/about/about_screen.dart';
+import '../view_models/about_view_model.dart';
 
 /// 인증 상태와 현재 경로로 이동할 곳을 결정한다. null = 그대로 둔다.
 /// 상태만 읽는 동기 함수. 여기서 API를 호출하지 않는다.
@@ -237,6 +240,15 @@ class AppRouter {
                     child: const EditProfileScreen(),
                   );
                 },
+              ),
+              // ── ⑧ 앱 정보: NavigationBar 없이 전체 화면 ──
+              GoRoute(
+                path: 'about',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) => ChangeNotifierProvider(
+                  create: (_) => AboutViewModel(AppInfoService())..load(),
+                  child: const AboutScreen(),
+                ),
               ),
             ],
           ),
